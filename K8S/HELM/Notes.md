@@ -18,6 +18,8 @@ With Helm, these files are packaged into one reusable Helm Chart.
 
 ###  Helm Chart
 A Helm Chart is a package containing everything required to deploy an application into Kubernetes.
+
+``` yaml 
 nginx-chart/
 │
 ├── Chart.yaml
@@ -27,7 +29,7 @@ nginx-chart/
     ├── deployment.yaml
     ├── service.yaml
     └── ingress.yaml
-
+```
 Think of a Helm Chart as an application installation package.
 2. values.yaml
 This contains the default configuration of your application.
