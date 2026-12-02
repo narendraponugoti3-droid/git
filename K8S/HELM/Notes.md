@@ -1,4 +1,5 @@
 # Helm in Kubernetes – Complete Explanation with Practical Examples
+   - Think of Helm as a package manager for Kubernetes
    - Helm installs and manages applications in Kubernetes.
   -  Instead of manually creating multiple Kubernetes YAML files (Deployment, Service, ConfigMap, etc.), 
          Helm packages them together and allows you to install, configure, upgrade and roll back applications easily.
