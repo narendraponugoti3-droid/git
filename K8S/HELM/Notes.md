@@ -1,7 +1,7 @@
 # Helm in Kubernetes – Complete Explanation with Practical Examples
-   Helm installs and manages applications in Kubernetes.
-   Instead of manually creating multiple Kubernetes YAML files (Deployment, Service, ConfigMap, etc.), 
-   Helm packages them together and allows you to install, configure, upgrade and roll back applications easily.
+   - Helm installs and manages applications in Kubernetes.
+  -  Instead of manually creating multiple Kubernetes YAML files (Deployment, Service, ConfigMap, etc.), 
+         Helm packages them together and allows you to install, configure, upgrade and roll back applications easily.
    <img width="1056" height="670" alt="image" src="https://github.com/user-attachments/assets/f1f17ce4-8952-4d27-8efd-99738ed48af9" />
 Imagine you want to deploy an Nginx application in Kubernetes.
 
