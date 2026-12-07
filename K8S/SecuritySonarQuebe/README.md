@@ -19,16 +19,17 @@ SonarQube scans your code and identifies these issues.
 - Code Coverage
 
   ### 2. Important SonarQube terminology
-  ``` java 
-Term	        Simple explanation
-Bugs	Coding mistakes that can cause incorrect behaviour
-Vulnerabilities	Security weaknesses in your code
-Code Smells	Poor coding practices that make maintenance difficult
-Code Duplication	Repeated blocks of code
-Code Coverage	Percentage of code covered by tests
-Quality Gate	Conditions that code must satisfy to pass quality checks
+``` table 
+Term	                   Simple explanation
+Bugs	                   Coding mistakes that can cause incorrect behaviour
+Vulnerabilities	         Security weaknesses in your code
+Code Smells	             Poor coding practices that make maintenance difficult
+Code Duplication        	Repeated blocks of code
+Code Coverage	           Percentage of code covered by tests
+Quality Gate	           Conditions that code must satisfy to pass quality checks
 ```
-Q: Why do we use SonarQube in DevOps?
+
+### Why do we use SonarQube in DevOps?
 
 Answer:
 
