@@ -74,3 +74,20 @@ Go To Azure Devops Marketplace  --> Browse MarketPlace --> SonarQube Server --> 
 GO to Project Settings --> Service COnnection --> New Service Connection --> SonarQube Server 
 <img width="247" height="382" alt="image" src="https://github.com/user-attachments/assets/87d29ec4-d238-417c-9a2c-a6398666d69b" />
 
+
+
+Token  --> get the Token from SonarQube 
+<img width="718" height="325" alt="image" src="https://github.com/user-attachments/assets/138576b6-ef29-4289-b277-04c81fd59d14" />
+
+Add the new Task in Pipeline 
+<img width="394" height="801" alt="image" src="https://github.com/user-attachments/assets/94834953-1170-49ca-be7f-da5694747790" />
+
+<img width="490" height="238" alt="image" src="https://github.com/user-attachments/assets/a226c85b-f91f-4ef7-b6e1-7e6ad1615d18" />
+
+Then we can clone the Quality Gate then we can add more quality standards 
+
+If Code Quality is fail at SonarQube , we should stop the publishBuild , we need to install SonarQube Quality build in marketplace and install it 
+So Task another Task 
+<img width="821" height="223" alt="image" src="https://github.com/user-attachments/assets/8675952a-488c-48b3-8116-cb6c84360c93" />
+<img width="488" height="77" alt="image" src="https://github.com/user-attachments/assets/bf11c6dc-c0ad-49de-a477-f7a5af4ab818" />
+
