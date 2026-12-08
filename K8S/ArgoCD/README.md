@@ -30,6 +30,19 @@ Argo CD
 4. New application version runs in Kubernetes.
 
 
+Q: What is Set Deletion Finalizer in Argo CD?
+
+Answer:
+
+"Set Deletion Finalizer enables cascading deletion in Argo CD. When we delete an Argo CD Application, the finalizer ensures that the Kubernetes resources managed by that Application are also deleted. Without the finalizer, the Application can be deleted while its Kubernetes resources remain running."
+
+Remember this simple concept:
+- Finalizer enabled → Delete Application + Delete its managed resources.
+- Finalizer disabled → Delete Application + Keep its managed resources.
+
+Set Deletion Finalizer controls whether Kubernetes resources are also deleted when we delete an Argo CD Application
+
+
 Create a Kubernate CLuster 
 ``` table
 To Install ArgoCD in K8S using the official stable manifest 
