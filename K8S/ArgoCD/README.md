@@ -21,10 +21,13 @@ $kubectl patch svc argocd-server -n argocd  -p '{"spec": {"type": "NodePort"}}' 
 Access the ArgoCD   publicIP:port 
 
 To get the argocd password 
-kubectl -n argocd get secret argocd-initial-admin-secret \
+  - kubectl -n argocd get secret argocd-initial-admin-secret \
   -o jsonpath="{.data.password}" | base64 -d
 
 
 
 <img width="959" height="298" alt="image" src="https://github.com/user-attachments/assets/eb62b4fb-71bb-44d3-8178-0f769880d926" />
+
+
+And I created the 2 Yml file and push it into github 
 
