@@ -1,5 +1,5 @@
 Create a Kubernate CLuster 
-
+``` table
 To Install ArgoCD in K8S using the official stable manifest 
 $kubectlc c namespace argocd
 $kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
@@ -10,7 +10,7 @@ argocd-application-controller :
 
 how to connect to argoCD UI 
 $kubect get svc -n argocd 
-
+```
 <img width="872" height="142" alt="image" src="https://github.com/user-attachments/assets/4a6efd3b-8512-4edf-a0ac-8b7a6bc41190" />
 
 argocd-server has a ClusterIP type , you need to convert into NodePort 
