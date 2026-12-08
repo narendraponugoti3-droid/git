@@ -1,3 +1,35 @@
+What is Argo CD?
+Argo CD (Argo Continuous Delivery) is a GitOps-based Continuous Delivery tool used to deploy and manage applications in Kubernetes.
+
+In simple terms:
+
+Argo CD continuously monitors your Git repository and your Kubernetes cluster. When you update the Kubernetes configuration in Git, Argo CD detects the change and synchronises the Kubernetes cluster with the configuration stored in Git.
+
+1. Why do we use Argo CD?
+
+   The main benefit: You don't need to manually execute Kubernetes deployment commands every time you change your application configuration.
+
+###  Argo CD architecture
+<img width="573" height="347" alt="image" src="https://github.com/user-attachments/assets/0047ac99-a7c4-4a70-9528-1673fa429ae4" />
+
+The architecture works like this:
+```xml 
+1. Developer pushes Kubernetes YAML files into Git.
+2. Argo CD monitors the Git repository.
+3. Argo CD compares Git configuration with the actual Kubernetes cluster.
+4. If differences are detected, Argo CD identifies the application as OutOfSync.
+5. Argo CD synchronises the cluster with Git.
+6. Kubernetes runs the desired application configuration.
+```
+
+CD – Continuous Delivery
+Argo CD
+1. Updated Kubernetes YAML is committed to Git.
+2. Argo CD detects the changes.
+3. Argo CD synchronises Kubernetes.
+4. New application version runs in Kubernetes.
+
+
 Create a Kubernate CLuster 
 ``` table
 To Install ArgoCD in K8S using the official stable manifest 
