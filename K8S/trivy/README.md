@@ -17,3 +17,53 @@ Trivy scans these items and reports the security issues.
 
 <img width="650" height="137" alt="image" src="https://github.com/user-attachments/assets/d3b6be22-96dc-4f6b-8de1-6d4ed48cc921" />
 
+
+Step1: Create VM  then log in ssh devopsuser@ip-address
+Step2: install docker and triny 
+$curl -fsSL https://get.docker.com | sh
+$docker pull nginx:latest
+$docker pull mysql:8.0 
+$dokcer pull python:3.11
+$dokcer pull node:20 
+$docker images 
+
+Step3: Install Trivy
+sudo apt-get install wget gnupg
+wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
+sudo apt-get update
+sudo apt-get install trivy
+
+
+Step4: Scan the images using trivy 
+$trivy image mysql:8.0
+After Scan is completed , it generate the Reports 
+<img width="692" height="132" alt="image" src="https://github.com/user-attachments/assets/f7f43146-ee22-4da3-a7b1-ce495754e604" />
+
+Step4: Scan the images using trivy 
+$trivy image mysql:8.0
+
+$trivy image redis:latest 
+
+$triny image ubuntue --severity HIGH, CRITICAL 
+$triny image nginx:latest  -f json nginx-report.json 
+
+$trivy repo github_url 
+Scan file systems 
+$triny fs . 
+
+
+Step5: Install K8S 
+$trivy k8s  --report summary 
+$kubectl create namespace demo-pods 
+$kubectl run nginx-pod  --image=nginx  -n demo-pods 
+
+$kubectl run redis-pod  --image=redis  -n demo-pods 
+$trivy k8s --report summary  --include-namespace demo-pods
+
+i need to the trivy reports in html format 
+$trivy image httpd 
+trivy html report plugin 
+wget https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/html.tpl
+
+$trivy image httpd -f template --template "@html.tpl"  -o httpd-report.html 
