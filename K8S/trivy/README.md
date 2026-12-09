@@ -1,4 +1,4 @@
-What is Trivy?
+### What is Trivy?
 Trivy is an open-source security scanning tool used to identify vulnerabilities and security issues in applications, 
 Docker images, Kubernetes configurations and other infrastructure files.
 <img width="654" height="310" alt="image" src="https://github.com/user-attachments/assets/b427f24d-8807-4baf-9125-b35679ae09b9" />
@@ -17,7 +17,7 @@ Trivy scans these items and reports the security issues.
 
 <img width="650" height="137" alt="image" src="https://github.com/user-attachments/assets/d3b6be22-96dc-4f6b-8de1-6d4ed48cc921" />
 
-
+```xml
 Step1: Create VM  then log in ssh devopsuser@ip-address
 Step2: install docker and triny 
 $curl -fsSL https://get.docker.com | sh
@@ -25,7 +25,7 @@ $docker pull nginx:latest
 $docker pull mysql:8.0 
 $dokcer pull python:3.11
 $dokcer pull node:20 
-$docker images 
+$docker images
 
 Step3: Install Trivy
 sudo apt-get install wget gnupg
@@ -34,12 +34,12 @@ echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.
 sudo apt-get update
 sudo apt-get install trivy
 
-
+```
 Step4: Scan the images using trivy 
 $trivy image mysql:8.0
 After Scan is completed , it generate the Reports 
 <img width="692" height="132" alt="image" src="https://github.com/user-attachments/assets/f7f43146-ee22-4da3-a7b1-ce495754e604" />
-
+```xml
 Step4: Scan the images using trivy 
 $trivy image mysql:8.0
 
@@ -67,3 +67,4 @@ trivy html report plugin
 wget https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/html.tpl
 
 $trivy image httpd -f template --template "@html.tpl"  -o httpd-report.html 
+```
