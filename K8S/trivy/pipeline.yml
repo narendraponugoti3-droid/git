@@ -1,0 +1,51 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+- stage: BuildandScan
+  displayName: Build docker Images and scan with Trivy
+
+  jobs:
+  - job: BuildandScan
+    steps:
+    - checkout: self
+    - script: |
+        docker build -t frontend:$(Build.BuildID) ./frontend-react
+        docker build -t user-service:$(Build.BuildID) ./user-service
+        docker build -t payment-service:$(Build.BuildID) ./payment-service
+        docker build -t ai-service:$(Build.BuildID) ./ai-service
+        docker images
+      displayName: Build Docker Images
+
+    - script: |
+        set -e
+        sudo apt-get install wget gnupg
+        wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+        echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
+        sudo apt-get update
+        sudo apt-get install trivy
+        trivy --version
+        mkdir -p reports
+        wget https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/html.tpl -o reports/html.tpl
+      displayName: Install Trivy
+
+    - script: |
+        trivy image frontend:$(Build.BuildID) --severity HIGH,CRITICAL -f template --template "@reports/html.tpl" -o reports/frontend.html
+        trivy image user-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template --template "@reports/html.tpl" -o reports/user-service.html
+        trivy image payment-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template --template "@reports/html.tpl" -o reports/payment-service.html
+        trivy image ai-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template --template "@reports/html.tpl" -o reports/ai-service.html
+        trivy image frontend:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/frontend.json
+        trivy image user-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/user-service.json
+        trivy image payment-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/payment-service.json
+        trivy image ai-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/ai-service.json
+      displayName: Scan the images
+
+    - task: PublishBuildArtifacts@1
+      displayName: Publish Trivy reports
+      inputs:
+        PathtoPublish: 'reports'
+        ArtifactName: 'TrivyReports'
+        publishLocation: 'Container'
