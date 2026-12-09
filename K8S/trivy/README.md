@@ -68,3 +68,5 @@ wget https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/html.tpl
 
 $trivy image httpd -f template --template "@html.tpl"  -o httpd-report.html 
 ```
+
+<img width="484" height="282" alt="image" src="https://github.com/user-attachments/assets/d7113fff-8400-4900-a770-dc6536c90e64" />
