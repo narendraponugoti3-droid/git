@@ -37,10 +37,10 @@ stages:
         trivy image user-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template --template "@reports/html.tpl" -o reports/user-service.html
         trivy image payment-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template --template "@reports/html.tpl" -o reports/payment-service.html
         trivy image ai-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template --template "@reports/html.tpl" -o reports/ai-service.html
-        trivy image frontend:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/frontend.json
-        trivy image user-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/user-service.json
-        trivy image payment-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/payment-service.json
-        trivy image ai-service:$(Build.BuildID) --severity HIGH,CRITICAL -f template json -o reports/ai-service.json
+        trivy image frontend:$(Build.BuildID) --severity HIGH,CRITICAL -f  json -o reports/frontend.json
+        trivy image user-service:$(Build.BuildID) --severity HIGH,CRITICAL -f  json -o reports/user-service.json
+        trivy image payment-service:$(Build.BuildID) --severity HIGH,CRITICAL -f  json -o reports/payment-service.json
+        trivy image ai-service:$(Build.BuildID) --severity HIGH,CRITICAL -f  json -o reports/ai-service.json
       displayName: Scan the images
 
     - task: PublishBuildArtifacts@1
