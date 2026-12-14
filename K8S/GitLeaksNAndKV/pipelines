@@ -12,9 +12,8 @@ steps:
   displayName: 'Install Gitleaks'
 - script: |
     $(Agent.TempDirectory)/gitleaks git . \
-      --config ./.gitleaks.toml \
-      --redact \
-      --verbose \
+      --config .gitleaks.toml \
+      --redact --verbose \
       --report-format json \
       --report-path $(Build.ArtifactStagingDirectory)/gitleaks-report.json
   displayName: 'Run gitleaks scan'
