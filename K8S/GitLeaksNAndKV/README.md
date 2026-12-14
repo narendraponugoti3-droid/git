@@ -23,3 +23,5 @@ $gitleaks detect --soruce . -v
 custom scan file : gitleaks.toml 
 $vi .gitleaks.toml 
 ```
+$gitleaks detect --soruce . --config .gitleaks.toml 
+$gitleaks detect --soruce . --config .gitleaks.toml --report-format json --report-path gitleaks.json 
