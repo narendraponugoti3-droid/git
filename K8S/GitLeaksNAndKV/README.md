@@ -25,3 +25,10 @@ $vi .gitleaks.toml
 ```
 $gitleaks detect --soruce . --config .gitleaks.toml 
 $gitleaks detect --soruce . --config .gitleaks.toml --report-format json --report-path gitleaks.json 
+
+
+
+### Create Key Vault 
+Step 1: Create Key Vault and then assign the role : Key Vault Secret Officer on Key Vault Service and add your user name 
+and establish the connection b/w Azure Cloud and Azure Devops so assign this role on Service Connection 
+<img width="799" height="305" alt="image" src="https://github.com/user-attachments/assets/71ab4c6d-b8be-4018-b2fc-74449da05f0f" />
