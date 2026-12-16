@@ -49,12 +49,13 @@ resources:
     memory: 256Mi
 ```	
 	
-$helm upgrade my-nginx bitnami/nginx -f custom-values.yml
-$helm get values my-nginx
+- $helm upgrade my-nginx bitnami/nginx -f custom-values.yml
 
-$helm upgrade my-nginx bitnami/nginx -f custom-values.yml --set replicaCount=3
-$helm get values my-nginx
+- $helm get values my-nginx
 
+- $helm upgrade my-nginx bitnami/nginx -f custom-values.yml --set replicaCount=3
+- $helm get values my-nginx
+```xml
 revision hisotry 
 $helm hisotry my-nignx 
 rollback 
@@ -92,3 +93,4 @@ $kubectl exec -it deploy/mydb-mysql -- mysql -u root -p
 Then push this to artifacthub
 $helm package ./mysql-chart
 $helm push mysql-chart-1.0.0.taz oci://growacr.azureecr.io/helm 
+```
