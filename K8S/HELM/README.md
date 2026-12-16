@@ -1,10 +1,10 @@
-HELM is package manager of your K8s 
-Helm Charts --> a package (templates+default values and metadata)
-Release 
-revision --> 1,2,3
-repository -->artifacthub 
-value.yaml --> default configuration of the chart 
-template --> {{.values.replicacount}}
+- HELM is package manager of your K8s 
+- Helm Charts --> a package (templates+default values and metadata)
+- Release 
+- revision --> 1,2,3
+- repository -->artifacthub 
+- value.yaml --> default configuration of the chart 
+- template --> {{.values.replicacount}}
 
 
 
