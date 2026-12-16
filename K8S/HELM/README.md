@@ -29,7 +29,7 @@ $helm status nginx
 <img width="1363" height="208" alt="image" src="https://github.com/user-attachments/assets/5db30a96-9b9d-4df1-9221-3d4ee0f3e334" />
 
 $kubectl port-forward --address 0.0.0.0 svc/my-nginx 8080:80
-
+```yml
 $mkdir nginx 
 $cd nginx 
 $vi custom-values.yml 
@@ -47,7 +47,7 @@ resources:
   limits:
     cpu: 250m
     memory: 256Mi
-	
+```	
 	
 $helm upgrade my-nginx bitnami/nginx -f custom-values.yml
 $helm get values my-nginx
