@@ -66,20 +66,21 @@ $helm repo add bitnami https://charts.bitnami.com/bitnami
 Search for Nginx:
 $helm search repo nginx
 
-5. Release
+### 5. Release
 A Release is an installed instance of a Helm Chart inside your Kubernetes cluster.
-$helm install my-nginx bitnami/nginx
-my-nginx	Release name
+= $helm install my-nginx bitnami/nginx
+my-nginx	Release name, 
 bitnami/nginx	Chart name
-You can install the same chart multiple times with different release names:
-helm install nginx-dev bitnami/nginx
-helm install nginx-test bitnami/nginx
-helm install nginx-prod bitnami/nginx
+
+- You can install the same chart multiple times with different release names:
+      helm install nginx-dev bitnami/nginx
+      helm install nginx-test bitnami/nginx
+      helm install nginx-prod bitnami/nginx
 
 6. Revision
 Every time you upgrade a release, Helm creates a new revision.
 If something goes wrong, you can roll back to an earlier revision.
-$helm rollback my-nginx 2
+- $helm rollback my-nginx 2
 This restores the release to revision 2.
 
 
